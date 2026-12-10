@@ -1,0 +1,39 @@
+# ============================================================
+#  CẤU HÌNH ỨNG DỤNG TỐI ƯU VẬN HÀNH XƯỞNG URÊ – TẠO HẠT
+#  Nhà máy Đạm Cà Mau (PVCFC)
+# ============================================================
+
+pi:
+  # Địa chỉ PI Web API (cùng máy chủ với PI Vision)
+  base_url: "https://epms.pvcfc.com.vn/piwebapi"
+  data_server: "SRV-PI-DA"
+  # Địa chỉ EPMS REST API nội bộ (khi auth: "det")
+  det_base_url: "https://det.pvcfc.com.vn/pi"
+  # Kiểu đăng nhập:
+  #   negotiate : dùng tài khoản Windows đang đăng nhập máy (PI Web API)
+  #   ntlm      : nhập user/mật khẩu qua biến môi trường PI_USER / PI_PASSWORD
+  #   det       : EPMS REST API nội bộ (https://det.pvcfc.com.vn/pi, không cần mật khẩu)
+  #   mock      : dữ liệu giả lập để chạy thử, không cần mạng nhà máy
+  auth: "negotiate"
+  verify_ssl: true          # đặt false nếu máy chủ dùng chứng chỉ nội bộ chưa được tin cậy
+  timeout_s: 60
+  timezone_offset_h: 7      # PI trả giờ UTC; đổi sang giờ Việt Nam
+
+report:
+  company: "CTCP – TỔNG CÔNG TY PHÂN BÓN DẦU KHÍ CÀ MAU (PVCFC)"
+  plant: "NHÀ MÁY ĐẠM CÀ MAU"
+  unit: "XƯỞNG URÊ"
+  # Đặt file mẫu Word của công ty (có header/footer, logo) vào đây để báo cáo dùng mẫu đó.
+  # Để trống thì dùng định dạng mặc định.
+  template_docx: "config/mau_PVCFC.docx"
+  output_dir: "output"
+  pdf: true                 # xuất thêm PDF (cần Microsoft Word hoặc LibreOffice trên máy)
+
+# Ca làm việc (giờ bắt đầu)
+shifts:
+  - { name: "Ca 1", start: 6 }
+  - { name: "Ca 2", start: 14 }
+  - { name: "Ca 3", start: 22 }
+
+# Mức sản lượng chuẩn để tính hụt (t/h). Để null thì app tự lấy trung bình 7 ngày ổn định gần nhất.
+reference_product_tph: null

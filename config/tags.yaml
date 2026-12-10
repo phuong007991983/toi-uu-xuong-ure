@@ -1,0 +1,104 @@
+# ============================================================
+#  DANH MỤC TAG PI – XƯỞNG URÊ & TẠO HẠT
+#  Mỗi tag: tên PI | mô tả | đơn vị | nhóm báo cáo
+#  lo/hi: giới hạn vận hành dùng cho cảnh báo.
+#  LƯU Ý: lo/hi hiện lấy từ dải vận hành thực tế 22–27/11/2026 (±),
+#  anh cần hiệu chỉnh theo tài liệu vận hành / bộ thông số DCS.
+# ============================================================
+
+groups:
+  tong_hop:   "Tổng hợp cao áp"
+  thu_hoi:    "Thu hồi – cô đặc – thủy phân"
+  tao_hat:    "Tạo hạt"
+
+tags:
+  # ---------------- Tổng hợp cao áp ----------------
+  - { tag: 06FIC1006, desc: "CO₂ vào R06101",              unit: "Nm³/h",  group: tong_hop, lo: 40000, hi: 48000 }
+  - { tag: 06FFI1006, desc: "NH₃/CO₂ cấp",                 unit: "mol/mol", group: tong_hop, lo: 2.74, hi: 2.90 }
+  - { tag: 06FIC1003, desc: "NH₃ đầu đẩy P06101A/B",       unit: "m³/h",   group: tong_hop }
+  - { tag: 06PI1018,  desc: "Áp CO₂ vào R06101",           unit: "MPa(G)", group: tong_hop, lo: 15.3, hi: 15.9 }
+  - { tag: 06PDI1018, desc: "Chênh áp đáy–đỉnh R06101",    unit: "MPa",    group: tong_hop }
+  - { tag: 06TI1014,  desc: "Vào R06101",                  unit: "°C",     group: tong_hop }
+  - { tag: 06TI1015,  desc: "Ra R06101",                   unit: "°C",     group: tong_hop, lo: 188.5, hi: 191.0 }
+  - { tag: 06TI1017,  desc: "Đáy stripper E06101",         unit: "°C",     group: tong_hop, lo: 201.0, hi: 204.0 }
+  - { tag: 06TI1018,  desc: "Ra stripper E06101",          unit: "°C",     group: tong_hop }
+  - { tag: 06FI1013,  desc: "Hơi MP vào E06101",           unit: "kg/h",   group: tong_hop }
+  - { tag: 06PIC1020, desc: "Áp hơi MP vào E06101",        unit: "MPa",    group: tong_hop }
+  - { tag: 06PIC1021, desc: "Áp đỉnh S06101",              unit: "MPa",    group: tong_hop }
+  - { tag: 06TI1020,  desc: "NH₃ vào ejector J06101",      unit: "°C",     group: tong_hop }
+  - { tag: 06LIC1011, desc: "Mức đáy E06101",              unit: "%",      group: tong_hop, lo: 60, hi: 90 }
+  # ---------------- Thu hồi – cô đặc – thủy phân ----------------
+  - { tag: 06PI1024,  desc: "Áp S06102 phân hủy trung áp", unit: "MPa(G)", group: thu_hoi }
+  - { tag: 06LIC1015, desc: "Mức C06101",                  unit: "%",      group: thu_hoi }
+  - { tag: 06FIC1010, desc: "NH₃ hồi lưu C06101",          unit: "m³/h",   group: thu_hoi }
+  - { tag: 06AI1103E, desc: "NH₃ khí trơ sau C06103",      unit: "%vol",   group: thu_hoi, hi: 8.0 }
+  - { tag: 06TIC1043, desc: "T06103 phân hủy thấp áp",     unit: "°C",     group: thu_hoi }
+  - { tag: 06TIC1048, desc: "Ra E06108",                   unit: "°C",     group: thu_hoi }
+  - { tag: 06TI1046,  desc: "Vỏ E06104 ra",                unit: "°C",     group: thu_hoi }
+  - { tag: 06TI1099,  desc: "Vỏ E06104 vào",               unit: "°C",     group: thu_hoi }
+  - { tag: 06TI1061,  desc: "Bồn T06101",                  unit: "°C",     group: thu_hoi }
+  - { tag: 06FI1057,  desc: "Dịch urê sang tạo hạt",       unit: "kg/h",   group: thu_hoi }
+  - { tag: 06FI1113,  desc: "Hồi lưu từ tạo hạt",          unit: "kg/h",   group: thu_hoi }
+  - { tag: 06TI1071,  desc: "Thủy phân R06102",            unit: "°C",     group: thu_hoi }
+  - { tag: 06FIC1016, desc: "Hơi HP vào R06102",           unit: "kg/h",   group: thu_hoi }
+  # ---------------- Tạo hạt ----------------
+  - { tag: 07FI2601,  desc: "Dịch urê vào G07601",         unit: "kg/h",   group: tao_hat }
+  - { tag: 07WI2631,  desc: "Cân sản phẩm",                unit: "t/h",    group: tao_hat }
+  - { tag: 07FI2602,  desc: "Gió phun",                    unit: "Nm³/h",  group: tao_hat }
+  - { tag: 07PDI2602, desc: "Chênh áp buồng 1",            unit: "kPa",    group: tao_hat, lo: 4.3 }
+  - { tag: 07PDI2603, desc: "Chênh áp buồng 2",            unit: "kPa",    group: tao_hat, lo: 4.4 }
+  - { tag: 07PDI2604, desc: "Chênh áp buồng 3",            unit: "kPa",    group: tao_hat, lo: 4.5 }
+  - { tag: 07PDI2605, desc: "Chênh áp buồng 4",            unit: "kPa",    group: tao_hat, lo: 4.6 }
+  - { tag: 07TI2605,  desc: "Nhiệt độ lớp hạt buồng cuối", unit: "°C",     group: tao_hat, lo: 116.0 }
+  - { tag: 07TI2608,  desc: "Ra G07601",                   unit: "°C",     group: tao_hat }
+  - { tag: 07LIC2622, desc: "Phễu máy nghiền M07601",      unit: "%",      group: tao_hat, hi: 30 }
+  - { tag: 07WI2621A, desc: "Cân ra tạo hạt A",            unit: "t/h",    group: tao_hat }
+  - { tag: 07FIC2646, desc: "Acid H₂SO₄ vào C07601",       unit: "kg/h",   group: tao_hat, lo: 20 }
+  - { tag: 07AI2642,  desc: "Tỷ trọng dịch C07601",        unit: "kg/m³",  group: tao_hat }
+  - { tag: 07PI2504,  desc: "Áp dầu bôi trơn B07603",      unit: "MPa",    group: tao_hat, lo: 0.20 }
+
+# Tag trạng thái động cơ quan trọng (2 = chạy, 0 = dừng)
+motors:
+  - { tag: 06P06101A, desc: "Bơm NH₃ cao áp P06101A" }
+  - { tag: 06P06101B, desc: "Bơm NH₃ cao áp P06101B" }
+  - { tag: 06P06102A, desc: "Bơm carbamate cao áp P06102A" }
+  - { tag: 06P06102B, desc: "Bơm carbamate cao áp P06102B" }
+  - { tag: 07P07607A, desc: "Bơm acid H₂SO₄ P07607A" }
+  - { tag: 07P07607B, desc: "Bơm acid H₂SO₄ P07607B" }
+  - { tag: 07P07201A, desc: "Bơm dầu B07603 P07201A" }
+  - { tag: 07P07201B, desc: "Bơm dầu B07603 P07201B" }
+
+# Mẫu tên tag trạng thái động cơ để quét khi điều tra sự cố (toàn nhà máy)
+motor_scan_patterns: ["04P*", "06P*", "07P*", "20P*", "29P*", "07B*", "07M*", "07V*"]
+
+# Kết quả phòng thí nghiệm
+lab:
+  reactor_out: { urea: "Ure.06-AP-0004.Urea", nh3: "Ure.06-AP-0004.NH3", co2: "Ure.06-AP-0004.CO2", h2o: "Ure.06-AP-0004.H2O" }
+  carbamate:   { nh3: "Ure.06-AP-0007.NH3", co2: "Ure.06-AP-0007.CO2", h2o: "Ure.06-AP-0007.H2O" }
+  melt:        { urea: "Ure.06-AP-0020.Urea", h2o: "Ure.06-AP-0020.H2O", biuret: "Ure.06-AP-0020.Biuret" }
+  product:
+    moisture: "Ure.07-AP-0631.Moisture"
+    nitrogen: "Ure.07-AP-0631.NitrogenTotal"
+    biuret:   "Ure.07-AP-0631.Biuret"
+    size_2_4_5: "Ure.07-AP-0631.2to4.5mm%"
+    hcho:     "Ure.07-AP-0631.HCHO"
+  limits:      # giới hạn chất lượng (anh hiệu chỉnh theo tiêu chuẩn sản phẩm)
+    moisture_max: 0.40
+    nitrogen_min: 46.2
+    biuret_max: 0.99
+    size_2_4_5_min: 90.0
+    melt_urea_min: 96.0
+
+# Cảnh báo dạng quy tắc
+rules:
+  # Cặp bơm chạy/dự phòng: cảnh báo khi cả hai đều dừng trong lúc xưởng chạy
+  pump_pairs:
+    - { a: 07P07607A, b: 07P07607B, desc: "Bơm acid H₂SO₄ P07607A/B" }
+    - { a: 06P06101A, b: 06P06101B, desc: "Bơm NH₃ cao áp P06101A/B" }
+    - { a: 06P06102A, b: 06P06102B, desc: "Bơm carbamate cao áp P06102A/B" }
+    - { a: 07P07201A, b: 07P07201B, desc: "Bơm dầu B07603 P07201A/B" }
+  # Cặp đồng hồ cùng dòng: cảnh báo khi tỷ lệ lệch khỏi mốc
+  meter_pairs:
+    - { a: 07FI2601, b: 06FI1057, ref: 0.97, tol: 0.08, desc: "Dịch urê vào G07601 (07FI2601) so với 06FI1057" }
+  # Xưởng được coi là đang chạy khi CO₂ vượt ngưỡng này
+  running_co2_nm3h: 20000

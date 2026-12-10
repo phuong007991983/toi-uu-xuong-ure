@@ -1,0 +1,20 @@
+# ============================================================
+#  GIỚI HẠN VẬN HÀNH & NGUỒN XÁC NHẬN (G4)
+#  Cột `nguon`:
+#    - tạm : giá trị ước lượng từ dữ liệu mẫu, cần kỹ sư xác nhận
+#    - SOP : quy trình vận hành chuẩn của Nhà máy Đạm Cà Mau
+#    - DCS : giới hạn cảnh báo cài đặt trên DCS
+# ============================================================
+
+limits:
+  06FFI1006: { lo: 2.95, hi: 3.30, nguon: "tạm", ghi_chu: "Tỷ lệ mol NH3/CO2 cấp reactor" }
+  06PI1018:  { lo: 138.0, hi: 145.0, nguon: "tạm", ghi_chu: "Áp suất đỉnh reactor R06101 (kg/cm2g)" }
+  06TI1017:  { lo: 185.0, hi: 192.0, nguon: "tạm", ghi_chu: "Nhiệt độ đỉnh reactor R06101 (°C)" }
+  06TI1015:  { lo: 182.0, hi: 191.0, nguon: "tạm", ghi_chu: "Nhiệt độ reactor R06101 (°C)" }
+  06FI1013:  { lo: 30000, hi: 52000, nguon: "tạm", ghi_chu: "Hơi MP vào stripper E06101 (kg/h)" }
+  06TI1036:  { lo: 168.0, hi: 178.0, nguon: "tạm", ghi_chu: "Nhiệt độ đáy stripper E06101 (°C)" }
+  06PI1033:  { lo: 17.0,  hi: 21.0,  nguon: "tạm", ghi_chu: "Áp suất hơi MP vào stripper (kg/cm2g)" }
+  07TI2623:  { lo: 103.0, hi: 112.0, nguon: "tạm", ghi_chu: "Nhiệt độ tầng sôi tạo hạt (°C)" }
+  07PDI2603: { lo: 2.5,   hi: 7.5,   nguon: "tạm", ghi_chu: "Chênh áp buồng 2 tạo hạt (kPa)" }
+  07LIC2622: { lo: 10.0,  hi: 40.0,  nguon: "tạm", ghi_chu: "Mức bồn dịch urê tạo hạt (%)" }
+  07FIC2646: { lo: 15.0,  hi: 95.0,  nguon: "tạm", ghi_chu: "Lưu lượng acid cấp tạo hạt (kg/h)" }
