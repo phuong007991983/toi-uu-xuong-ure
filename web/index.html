@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tối ưu vận hành Xưởng Urê – Tạo hạt</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header>
+  <h1>Tối ưu vận hành Xưởng Urê – Tạo hạt <small>· Nhà máy Đạm Cà Mau</small></h1>
+  <span id="statePill" class="pill state" style="display:none"></span>
+  <span id="mode" class="pill">…</span>
+  <span id="upd" class="pill">…</span>
+  <button id="btnTv" class="pill-btn" type="button" title="Chế độ màn hình lớn phòng điều khiển">Màn hình lớn</button>
+  <span id="userPill" class="pill" style="display:none"></span>
+  <button id="btnChgPw" class="pill-btn" type="button" style="display:none">Đổi MK</button>
+  <button id="btnLogout" class="pill-btn" type="button" style="display:none">Đăng xuất</button>
+</header>
+<div id="loginOverlay" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:999;align-items:center;justify-content:center">
+  <form id="loginForm" class="panel" style="width:340px;max-width:92vw;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+    <h2 style="margin:0 0 6px">Đăng nhập hệ thống</h2>
+    <p class="muted" style="margin:0 0 14px;font-size:13px">Ứng dụng Tối ưu vận hành Xưởng Urê – Đạm Cà Mau</p>
+    <div style="margin-bottom:10px"><label style="display:block;margin-bottom:4px">Tên đăng nhập</label><input id="lgUser" required autocomplete="username" style="width:100%;box-sizing:border-box"></div>
+    <div style="margin-bottom:14px"><label style="display:block;margin-bottom:4px">Mật khẩu</label><input id="lgPass" type="password" required autocomplete="current-password" style="width:100%;box-sizing:border-box"></div>
+    <div id="lgErr" style="color:#dc2626;font-size:13px;margin-bottom:10px"></div>
+    <button type="submit" class="go" style="width:100%">Đăng nhập</button>
+  </form>
+</div>
+<nav>
+  <button class="on" data-tab="ov">Tổng quan</button>
+  <button data-tab="dp">Chuyên sâu</button>
+  <button data-tab="op">Tối ưu</button>
+  <button data-tab="bl">Backlog / Tồn đọng</button>
+  <button data-tab="rp">Báo cáo</button>
+  <button data-tab="mb">Tải và Cân bằng</button>
+  <button data-tab="fl">File đã xuất</button>
+  <button data-tab="cf">Cấu hình</button>
+  <button data-tab="us" id="navUsers" style="display:none">Tài khoản</button>
+</nav>
+<main>
+  <!-- TỔNG QUAN -->
+  <section id="ov" class="tab on">
+    <div class="custom tv-hide" style="margin:0 0 14px">
+      <div><label>Chế độ xem</label><button class="go" id="btnNow" style="width:auto">Hiện tại</button></div>
+      <div>
+        <label>Khung xu hướng</label>
+        <select id="ovHours">
+          <option value="24">24 giờ</option>
+          <option value="48" selected>48 giờ</option>
+          <option value="72">72 giờ</option>
+        </select>
+      </div>
+      <div><label>Hoặc chọn ngày vận hành (06h – 06h)</label><input type="date" id="ovDate"></div>
+      <div><label>&nbsp;</label><button class="go" id="btnDay" style="width:auto">Xem ngày</button></div>
+      <div style="flex:1"><label>&nbsp;</label><b id="ovLabel" style="color:var(--blue)"></b></div>
+    </div>
+    <div id="ovmsg" class="muted">Đang đọc PI…</div>
+    <div class="cards" id="cards"></div>
+
+    <h2>Sơ đồ công nghệ dây chuyền (Mimic)</h2>
+    <div id="mimicBox" class="panel"></div>
+
+    <h2>Cảnh báo</h2>
+    <div class="alarms" id="alarms"></div>
+    <div id="sug" class="tv-hide"></div>
+
+    <div class="tv-hide">
+      <h2>Bản đồ nhiệt độ lệch (chuẩn hóa theo vùng Ổn định)</h2>
+      <div class="panel"><div id="heatmapBox" style="width:100%;height:420px"></div></div>
+
+      <h2>Cửa sổ vận hành (so với giới hạn tạm &amp; P10–P90 ổn định)</h2>
+      <div id="windowBox" class="panel"></div>
+
+      <h2 id="trendTitle">Xu hướng (trung bình giờ)</h2>
+      <div class="charts" id="charts"></div>
+
+      <h2>Thông số hiện tại</h2>
+      <div class="grid2" id="groups"></div>
+    </div>
+  </section>
+
+  <!-- CHUYÊN SÂU (G2) -->
+  <section id="dp" class="tab">
+    <div class="custom" style="margin:0 0 14px">
+      <div>
+        <label>Cửa sổ phân tích</label>
+        <select id="dpHours">
+          <option value="48">48 giờ</option>
+          <option value="72" selected>72 giờ</option>
+          <option value="168">7 ngày</option>
+        </select>
+      </div>
+      <div><label>&nbsp;</label><button class="go" id="dpReload" style="width:auto">Cập nhật</button></div>
+      <div style="flex:1"><label>&nbsp;</label><span id="dpMsg" class="muted"></span></div>
+    </div>
+    <div id="deep-root"></div>
+  </section>
+
+  <!-- TỐI ƯU (G3) -->
+  <section id="op" class="tab">
+    <div class="custom" style="margin:0 0 14px">
+      <div>
+        <label>Cửa sổ đối chuẩn</label>
+        <select id="opHours">
+          <option value="72">3 ngày (72h)</option>
+          <option value="168" selected>7 ngày (168h)</option>
+          <option value="336">14 ngày (336h)</option>
+        </select>
+      </div>
+      <div><label>&nbsp;</label><button class="go" id="opReload" style="width:auto">Cập nhật đối chuẩn</button></div>
+      <div style="flex:1"><label>&nbsp;</label><span id="opMsg" class="muted"></span></div>
+    </div>
+    <div id="opt-root"></div>
+  </section>
+
+  <!-- BACKLOG / TỒN ĐỌNG -->
+  <section id="bl" class="tab"><div id="bl-root" class="muted">Đang tải danh sách Backlog…</div></section>
+
+  <!-- BÁO CÁO -->
+  <section id="rp" class="tab">
+    <p class="muted">Bấm một nút: app đọc PI, tính toán và tạo file Word + PDF. Thời gian mặc định tự tính theo giờ hiện tại.</p>
+    <div class="rep" id="repcards"></div>
+    <div class="custom">
+      <div><label>Loại báo cáo</label><select id="ck"></select></div>
+      <div><label>Từ</label><input type="datetime-local" id="cs"></div>
+      <div><label>Đến</label><input type="datetime-local" id="ce"></div>
+      <div style="min-width:160px"><button class="go" id="cgo">Tạo theo thời gian chọn</button></div>
+      <div class="res" id="cres"></div>
+    </div>
+    <p class="muted">Đánh giá sau sự cố: "Từ" = thời điểm sự cố (để trống để tự phát hiện). Điều tra sự cố: "Từ" = thời điểm sự kiện.</p>
+  </section>
+
+  <!-- CÂN BẰNG -->
+  <section id="mb" class="tab">
+    <div style="display:flex;gap:10px;align-items:center">
+      <span>Khoảng thời gian:</span>
+      <select id="mbh"><option value="8">8 giờ</option><option value="24" selected>24 giờ</option><option value="168">7 ngày</option></select>
+    </div>
+    <h2>Đối chiếu CO₂ → dịch urê → sản phẩm (chỉ giờ xưởng chạy)</h2>
+    <div class="panel" style="margin-bottom:14px"><div id="sankeyBox" style="width:100%;height:260px"></div></div>
+    <div id="mbt"></div>
+    <p class="muted">Urê lý thuyết = CO₂ (Nm³/h) ÷ 22,414 × 60,06 ÷ 1000. Nồng độ dịch urê lấy từ mẫu 06-AP-0020 gần nhất.
+      Hai đồng hồ cùng dòng (06FI1057, 07FI2601) lệch nhau hoặc hiệu suất bất thường → kiểm tra đồng hồ.</p>
+  </section>
+
+  <!-- FILE -->
+  <section id="fl" class="tab"><div id="flt"></div></section>
+
+  <!-- CẤU HÌNH (G4 – CHỈ XEM) -->
+  <section id="cf" class="tab"><div id="cfg-root" class="muted">Đang tải cấu hình…</div></section>
+
+  <!-- TÀI KHOẢN (CHỈ ADMIN) -->
+  <section id="us" class="tab"><div id="us-root" class="muted">Đang tải danh sách tài khoản…</div></section>
+</main>
+
+<script src="/vendor/echarts.min.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
