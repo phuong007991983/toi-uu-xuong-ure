@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: toi-uu-xuong-ure
+    runtime: docker
+    plan: free
+    envVars:
+      - key: PI_MOCK
+        value: "1"
+      - key: PI_NOW
+        value: "2026-12-01 23:00"
+      - key: PORT
+        value: "10000"
